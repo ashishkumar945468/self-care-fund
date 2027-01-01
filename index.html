@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SELF CARE FUND (S.C.F.) — Official Member Portal</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="description" content="Official website of SELF CARE FUND (S.C.F.) — Bilingual Digital Cashbook, Member Portal, UPI Payments, Loans & Welfare Support." />
+  <style>
+    :root {
+      --navy: #0f2d59;
+      --blue: #1d5fd1;
+      --emerald: #15803d;
+      --gold: #d97706;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 45, 89, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 18px;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+    .nav-links a:hover { color: #fde68a; }
+    .lang-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b2244 0%, #0f2d59 50%, #14532d 100%);
+      color: #fff;
+      padding: 54px 18px 46px;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fde68a;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 38px;
+      line-height: 1.18;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.88);
+      max-width: 580px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-outline {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .hero-emblem {
+      text-align: center;
+    }
+    .hero-emblem img {
+      width: 240px;
+      max-width: 100%;
+      border-radius: 50%;
+      background: #fff;
+      padding: 8px;
+      border: 4px solid rgba(251, 191, 36, 0.75);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    /* Sections */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 44px 18px;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .section-title h2 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      color: var(--navy);
+    }
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Banner Preview */
+    .banner-wrap {
+      max-width: 960px;
+      margin: -22px auto 0;
+      padding: 0 18px;
+    }
+    .banner-wrap img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(15, 45, 89, 0.18);
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(15, 45, 89, 0.05);
+    }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #eaf2fc;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--navy);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Safety Box */
+    .safety-box {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 14px;
+      padding: 20px 22px;
+      color: #78350f;
+      margin-top: 24px;
+    }
+    .safety-box h3 { margin: 0 0 6px; font-size: 17px; }
+    .safety-box p { margin: 0; font-size: 14px; }
+
+    /* Downloads */
+    .dl-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .dl-card .btn { width: fit-content; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.85);
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+    footer a {
+      color: #fde68a;
+      text-decoration: underline;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .btn-row { justify-content: center; }
+      .hero h1 { font-size: 30px; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero-emblem img { width: 175px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="SCF Logo" onerror="this.style.display='none'" />
+        <span>SELF CARE FUND</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-en="Features" data-hi="विशेषताएँ">Features</a>
+        <a href="#rules" data-en="Key Rules" data-hi="प्रमुख नियम">Key Rules</a>
+        <a href="#downloads" data-en="Downloads" data-hi="डाउनलोड">Downloads</a>
+        <a href="privacy.html" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">हिंदी</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="pill" data-en="Official Member Portal • S.C.F." data-hi="आधिकारिक सदस्य पोर्टल • S.C.F.">Official Member Portal • S.C.F.</span>
+        <h1 data-en="SELF CARE FUND" data-hi="सेल्फ केयर फंड (SELF CARE FUND)">SELF CARE FUND</h1>
+        <p data-en="A transparent, secure, and bilingual digital cashbook and mutual welfare platform for registered members — available on Android and Windows PC." data-hi="पंजीकृत सदस्यों के लिए पारदर्शी, सुरक्षित और द्विभाषी डिजिटल कैशबुक व पारस्परिक सहायता मंच — Android मोबाइल और Windows PC दोनों पर उपलब्ध।">
+          A transparent, secure, and bilingual digital cashbook and mutual welfare platform for registered members — available on Android and Windows PC.
+        </p>
+        <div class="btn-row">
+          <a href="#downloads" class="btn btn-green" data-en="⬇ Download App" data-hi="⬇ ऐप डाउनलोड करें">⬇ Download App</a>
+          <a href="https://self-care-fund.web.app" target="_blank" rel="noopener" class="btn btn-blue" data-en="📝 Online Membership Form" data-hi="📝 ऑनलाइन सदस्यता फॉर्म">📝 Online Membership Form</a>
+          <a href="privacy.html" class="btn btn-outline" data-en="🔒 Privacy Policy" data-hi="🔒 गोपनीयता नीति">🔒 Privacy Policy</a>
+        </div>
+      </div>
+      <div class="hero-emblem">
+        <img src="logo.png" alt="SELF CARE FUND Logo" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <div class="banner-wrap">
+    <img src="banner.png" alt="SELF CARE FUND Banner" onerror="this.parentElement.style.display='none'" />
+  </div>
+
+  <!-- Features -->
+  <section id="features" class="container">
+    <div class="section-title">
+      <h2 data-en="Key Features" data-hi="मुख्य विशेषताएँ">Key Features</h2>
+      <p data-en="Everything members need to track contributions, statements, and assistance transparently." data-hi="अंशदान, स्टेटमेंट और सहायता को पारदर्शी ढंग से ट्रैक करने के लिए सब कुछ एक ही ऐप में।">
+        Everything members need to track contributions, statements, and assistance transparently.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-box">📒</div>
+        <h3 data-en="Digital Cashbook & Ledger" data-hi="डिजिटल कैशबुक व खाता बही">Digital Cashbook & Ledger</h3>
+        <p data-en="Real-time member ledger, income/expense tracking, and downloadable official PDF statements and receipts." data-hi="रियल-टाइम सदस्य खाता बही, आय-व्यय का विवरण और आधिकारिक PDF स्टेटमेंट व रसीद डाउनलोड।">
+          Real-time member ledger, income/expense tracking, and downloadable official PDF statements and receipts.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon-box">⚡</div>
+        <h3 data-en="Direct UPI Pay & QR Code" data-hi="सीधा UPI पेमेंट व QR कोड">Direct UPI Pay & QR Code</h3>
+        <p data-en="Pay securely using PhonePe, GPay, Paytm, or BHIM and submit your 12-digit UTR & screenshot for verification." data-hi="PhonePe, GPay, Paytm या BHIM से सीधे भुगतान करें और सत्यापन के लिए 12-अंकों का UTR व स्क्रीनशॉट भेजें।">
+          Pay securely using PhonePe, GPay, Paytm, or BHIM and submit your 12-digit UTR & screenshot for verification.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon-box">🤝</div>
+        <h3 data-en="Loans & Welfare Support" data-hi="लोन और वेलफ़ेयर सहायता">Loans & Welfare Support</h3>
+        <p data-en="Submit loan, withdrawal, or welfare assistance requests online and track committee approval in real time." data-hi="लोन, निकासी या वेलफ़ेयर सहायता का आवेदन ऑनलाइन करें और लाइव स्वीकृति स्थिति देखें।">
+          Submit loan, withdrawal, or welfare assistance requests online and track committee approval in real time.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon-box">🔔</div>
+        <h3 data-en="Real-Time Notifications" data-hi="लाइव नोटिफ़िकेशन अलर्ट">Real-Time Notifications</h3>
+        <p data-en="Instant in-app updates for payment approvals, loan/welfare updates, and new cashbook entries." data-hi="पेमेंट अप्रूवल, आवेदन अपडेट और नई कैशबुक एंट्री की तुरंत इन-ऐप सूचना।">
+          Instant in-app updates for payment approvals, loan/welfare updates, and new cashbook entries.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon-box">🔐</div>
+        <h3 data-en="AES-256 Data Security" data-hi="AES-256 डेटा सुरक्षा">AES-256 Data Security</h3>
+        <p data-en="Sensitive KYC & bank details are encrypted with AES-256, protected by single-device login lock & Admin PIN." data-hi="KYC और बैंक विवरण AES-256 एन्क्रिप्शन, सिंगल-डिवाइस सेशन लॉक और Admin PIN से सुरक्षित रहते हैं।">
+          Sensitive KYC & bank details are encrypted with AES-256, protected by single-device login lock & Admin PIN.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon-box">🌐</div>
+        <h3 data-en="English & Hindi Support" data-hi="हिंदी और अंग्रेज़ी सपोर्ट">English & Hindi Support</h3>
+        <p data-en="Switch between English and Hindi anytime across Android mobile and Windows PC desktop software." data-hi="Android मोबाइल और Windows PC दोनों पर कभी भी एक क्लिक में हिंदी या अंग्रेज़ी चुनें।">
+          Switch between English and Hindi anytime across Android mobile and Windows PC desktop software.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section id="rules" class="container" style="padding-top: 10px;">
+    <div class="section-title">
+      <h2 data-en="Fund Highlights & Rules" data-hi="फ़ंड के प्रमुख नियम">Fund Highlights & Rules</h2>
+      <p data-en="Designed for fairness, discipline, and long-term mutual security." data-hi="निष्पक्षता, अनुशासन और सदस्यों की सामूहिक सुरक्षा के लिए स्पष्ट नियम।">
+        Designed for fairness, discipline, and long-term mutual security.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 data-en="✓ No Bounce Charge on Monthly Contribution" data-hi="✓ मासिक अंशदान पर कोई बाउंस चार्ज नहीं">✓ No Bounce Charge on Monthly Contribution</h3>
+        <p data-en="Members contribute smoothly without penalty bounce charges on monthly savings." data-hi="सदस्यों के मासिक अंशदान पर किसी भी प्रकार का बाउंस चार्ज नहीं लिया जाता।">
+          Members contribute smoothly without penalty bounce charges on monthly savings.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="✓ 20% Reserve / 80% Lendable Discipline" data-hi="✓ 20% रिज़र्व / 80% ऋण सीमा">✓ 20% Reserve / 80% Lendable Discipline</h3>
+        <p data-en="The fund maintains a safe 20% liquidity reserve while keeping up to 80% available for eligible member assistance." data-hi="फ़ंड में हमेशा 20% सुरक्षित रिज़र्व रखा जाता है और 80% तक पात्र सदस्यों की सहायता/लोन के लिए उपलब्ध रहता है।">
+          The fund maintains a safe 20% liquidity reserve while keeping up to 80% available for eligible member assistance.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="✓ Transparent Interest & 2% Exit Load" data-hi="✓ पारदर्शी ब्याज व 2% एग्जिट लोड">✓ Transparent Interest & 2% Exit Load</h3>
+        <p data-en="Loan interest and permanent exit loads (2%) are credited strictly to the common SCF Fund Account — benefiting the group." data-hi="लोन ब्याज और स्थायी एग्जिट लोड (2%) सीधे संस्था के साझा SCF खाते में जमा होते हैं।">
+          Loan interest and permanent exit loads (2%) are credited strictly to the common SCF Fund Account — benefiting the group.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="✓ Verified Digital Receipts" data-hi="✓ सत्यापित डिजिटल रसीद">✓ Verified Digital Receipts</h3>
+        <p data-en="Every approved payment generates an official PDF receipt carrying a unique digital verification code." data-hi="हर स्वीकृत भुगतान पर एक यूनिक डिजिटल वेरिफ़िकेशन कोड वाली आधिकारिक PDF रसीद बनती है।">
+          Every approved payment generates an official PDF receipt carrying a unique digital verification code.
+        </p>
+      </div>
+    </div>
+
+    <div class="safety-box">
+      <h3 data-en="⚠️ Important Member Payment Safety Rule" data-hi="⚠️ सदस्यों के लिए महत्वपूर्ण भुगतान सुरक्षा नियम">⚠️ Important Member Payment Safety Rule</h3>
+      <p data-en="Before entering your UPI PIN in PhonePe, GPay, Paytm, or BHIM, ALWAYS verify the Account Holder / Banking Name displayed on screen. SELF CARE FUND never asks for your UPI PIN, OTP, or banking password." data-hi="PhonePe, GPay, Paytm या BHIM में UPI PIN डालने से पहले स्क्रीन पर दिखने वाला खाताधारक (Account Holder / Banking Name) का नाम ज़रूर वेरिफ़ाई करें। SELF CARE FUND कभी भी आपका UPI PIN, OTP या पासवर्ड नहीं माँगता।">
+        Before entering your UPI PIN in PhonePe, GPay, Paytm, or BHIM, ALWAYS verify the Account Holder / Banking Name displayed on screen. SELF CARE FUND never asks for your UPI PIN, OTP, or banking password.
+      </p>
+    </div>
+  </section>
+
+  <!-- Downloads -->
+  <section id="downloads" class="container" style="padding-top: 10px;">
+    <div class="section-title">
+      <h2 data-en="Downloads & Quick Links" data-hi="डाउनलोड और त्वरित लिंक">Downloads & Quick Links</h2>
+      <p data-en="Install the official app or apply for membership online." data-hi="आधिकारिक ऐप इंस्टॉल करें या ऑनलाइन सदस्यता के लिए आवेदन करें।">
+        Install the official app or apply for membership online.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card dl-card">
+        <div>
+          <div class="icon-box">📱</div>
+          <h3 data-en="Android Mobile App (.apk)" data-hi="Android मोबाइल ऐप (.apk)">Android Mobile App (.apk)</h3>
+          <p data-en="Get the latest SELF CARE FUND Android app directly from our official distribution link." data-hi="आधिकारिक लिंक से लेटेस्ट SELF CARE FUND Android ऐप डाउनलोड व इंस्टॉल करें।">
+            Get the latest SELF CARE FUND Android app directly from our official distribution link.
+          </p>
+        </div>
+        <!-- APK डाउनलोड लिंक यहाँ डालें (Google Drive View/Download link) -->
+        <a href="#contact" class="btn btn-green" data-en="Request / Get APK" data-hi="APK प्राप्त करें">Request / Get APK</a>
+      </div>
+
+      <div class="card dl-card">
+        <div>
+          <div class="icon-box">💻</div>
+          <h3 data-en="Windows PC Software (.exe)" data-hi="Windows PC सॉफ्टवेयर (.exe)">Windows PC Software (.exe)</h3>
+          <p data-en="Desktop installer for Admin and staff with Excel/PDF exports and full cashbook tools." data-hi="Admin और स्टाफ के लिए Excel/PDF एक्सपोर्ट व संपूर्ण कैशबुक सुविधाओं वाला PC सेटअप।">
+            Desktop installer for Admin and staff with Excel/PDF exports and full cashbook tools.
+          </p>
+        </div>
+        <!-- Windows EXE डाउनलोड लिंक यहाँ डालें -->
+        <a href="#contact" class="btn btn-blue" data-en="Request / Get Setup" data-hi="PC सेटअप प्राप्त करें">Request / Get Setup</a>
+      </div>
+
+      <div class="card dl-card">
+        <div>
+          <div class="icon-box">📝</div>
+          <h3 data-en="Online Membership Form" data-hi="ऑनलाइन सदस्यता फॉर्म">Online Membership Form</h3>
+          <p data-en="Apply to join SELF CARE FUND online with KYC & bank details when registration is open." data-hi="पंजीकरण चालू होने पर KYC और बैंक विवरण सहित ऑनलाइन सदस्यता आवेदन करें।">
+            Apply to join SELF CARE FUND online with KYC & bank details when registration is open.
+          </p>
+        </div>
+        <a href="https://self-care-fund.web.app" target="_blank" rel="noopener" class="btn" style="background:#0f2d59;color:#fff;" data-en="Open Form →" data-hi="फॉर्म खोलें →">Open Form →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <div class="footer-links">
+      <a href="#features" data-en="Features" data-hi="विशेषताएँ">Features</a>
+      <a href="#rules" data-en="Key Rules" data-hi="प्रमुख नियम">Key Rules</a>
+      <a href="#downloads" data-en="Downloads" data-hi="डाउनलोड">Downloads</a>
+      <a href="privacy.html" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a>
+      <a href="https://self-care-fund.web.app" target="_blank" rel="noopener" data-en="Membership Portal" data-hi="सदस्यता पोर्टल">Membership Portal</a>
+    </div>
+    <p style="margin:6px 0;font-size:13.5px;" data-en="For member login, APK updates, or support, contact the SELF CARE FUND Administrator via your official group." data-hi="लॉगिन आईडी, APK अपडेट या सहायता के लिए आधिकारिक ग्रुप के माध्यम से SELF CARE FUND एडमिन से संपर्क करें।">
+      For member login, APK updates, or support, contact the SELF CARE FUND Administrator via your official group.
+    </p>
+    <p style="margin:8px 0 0;opacity:0.75;font-size:13px;">&copy; 2027 SELF CARE FUND (S.C.F.). All rights reserved.</p>
+  </footer>
+
+  <script>
+    let isHindi = false;
+    function toggleLang() {
+      isHindi = !isHindi;
+      document.getElementById('langToggle').textContent = isHindi ? 'English' : 'हिंदी';
+      document.querySelectorAll('[data-en][data-hi]').forEach(el => {
+        el.textContent = isHindi ? el.getAttribute('data-hi') : el.getAttribute('data-en');
+      });
+    }
+  </script>
+</body>
+</html>
